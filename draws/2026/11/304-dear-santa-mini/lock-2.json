@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 304,
+    "competition": "Dear-santa-mini",
+    "title": "Win 20 Entries in DEAR SANTA 🎅",
+    "server_seed_hash": "d81d0ca24a3bd3ee8b814423ebef0cb753f2cfae2aa4168652b9f682078439a5",
+    "entries_hash": "2db0be9c4ccdeaa1cc0f16e85cd3fbe1e1b78fcfbb0fe90b37f8433801121a15",
+    "entry_count": 766,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6685070,
+    "drand_round_expected_at": "2026-11-29T20:12:00Z",
+    "locked_at": "2026-11-29T20:10:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/Dear-santa-mini/lock-entries/2db0be9c4ccdeaa1cc0f16e85cd3fbe1e1b78fcfbb0fe90b37f8433801121a15.json"
+}
