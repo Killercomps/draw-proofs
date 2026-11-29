@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 428,
+    "competition": "100x-weekly-vault-keys-week-8",
+    "commitment_hash": "2eebb1402b096408b8a5ee912f4cc5a684378b8acccb7835285b65af5b77dd99",
+    "entries_hash": "76ac70463918a6d8c92a14a4579f42ff5ed47b9bffc6c9d6371a41f8905e025a",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6685190,
+    "drand_randomness": "72ac0b94154f5604323c5cb6dce7f7e21e91815d7c35a1ded044b6fce37e1c93",
+    "server_seed": "2bfbf49599288ab906adeaebd3700f8170a0dbf415511c792868cfb778f7277c",
+    "server_seed_hash": "24bf613154bc20bfbd6dadc7dba034b20c172a5f029f89d2dc0a4c5673f4e65e",
+    "final_hmac": "ab51291accaeaa78c41f6e33be5eb42b1ec3da44053f36bb78784d1fce429c99",
+    "winner_index": 979,
+    "winning_ticket": 200,
+    "drawn_at": "2026-11-29T21:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-8"
+}
