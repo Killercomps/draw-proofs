@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 427,
+    "competition": "free-gta-vi-xbox",
+    "title": "🎮 FREE GTA VI – Xbox Series X|S",
+    "server_seed_hash": "8891c83b1ce452aab6c5d3bbf419deec1ade27993002063ea71c962dc2824aaa",
+    "entries_hash": "c4067e261f587667bbcc043f120b1f061e21d33b8c305cfec0aae6ef5ce3074c",
+    "entry_count": 72,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6684994,
+    "drand_round_expected_at": "2026-11-29T19:34:00Z",
+    "locked_at": "2026-11-29T19:33:26Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/free-gta-vi-xbox/lock-entries/c4067e261f587667bbcc043f120b1f061e21d33b8c305cfec0aae6ef5ce3074c.json"
+}
