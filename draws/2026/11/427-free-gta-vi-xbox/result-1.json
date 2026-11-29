@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 427,
+    "competition": "free-gta-vi-xbox",
+    "commitment_hash": "aa2f7c28732634bc9bd666155d13db70e0b5a45844c5bdf8596f82d1f3d90efc",
+    "entries_hash": "c4067e261f587667bbcc043f120b1f061e21d33b8c305cfec0aae6ef5ce3074c",
+    "entry_count": 72,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6684994,
+    "drand_randomness": "0b6f90ccbfb7f47bfcea3c86a02236d95cb05c8df859e4c4982ddd1c48be2608",
+    "server_seed": "991610720aad76221195d314948c52d2dd97f1769b7acce97e162ca6dcc95c91",
+    "server_seed_hash": "8891c83b1ce452aab6c5d3bbf419deec1ade27993002063ea71c962dc2824aaa",
+    "final_hmac": "749230a774b62a366251a208447180bf8aad298149b7d191ce159fb6594b33d6",
+    "winner_index": 19,
+    "winning_ticket": 36,
+    "drawn_at": "2026-11-29T19:34:22Z",
+    "proof_page": "https://killercomps.com/verify/draw/free-gta-vi-xbox"
+}
