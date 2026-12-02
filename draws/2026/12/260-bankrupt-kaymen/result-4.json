@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 260,
+    "competition": "bankrupt-kaymen",
+    "commitment_hash": "2beb05ff16632667b46966b0728ef815c99ebfb140c32d0a52728986558b536a",
+    "entries_hash": "5625fd5473f2830203437f092fbe28ca8d6555e17878bf4333bc67a2ae1f7365",
+    "entry_count": 1780,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6693710,
+    "drand_randomness": "fa355da93cfde97dcc3b8e28c8cfcd6ff426d04ab9f73f68e446d0510d5e87f4",
+    "server_seed": "6e55ddc1bff4d43f1bcc6d677ac74edbcfcac788a6e3ac61e913b9991889bbb5",
+    "server_seed_hash": "b8401852bfef84ecbad53ef79d4cb1677ed846de028c22069061a725fe3716cc",
+    "final_hmac": "96888e02352c24086e26c7c0d05ffeeb11095e95f5d01324f74128ff3ed5b9de",
+    "winner_index": 1028,
+    "winning_ticket": 9780,
+    "drawn_at": "2026-12-02T20:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/bankrupt-kaymen"
+}
