@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 445,
+    "competition": "100x-weekly-vault-keys-week-9",
+    "commitment_hash": "19d8224e3be54a950702b35504ba275563a08ee2c46f150e866625b17d78e049",
+    "entries_hash": "fbcf89b60f3333c664a1bb7bc651ad4e09d1ca57a94819cfef7d1d50d803db0a",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6705350,
+    "drand_randomness": "c74ee76ff21abdc241138bfe2512001b9703cae561206895455dd9bb5436ae81",
+    "server_seed": "39e9db766a6f23f379b7e5fcadbb51f244369dd4251d8744b2d89b36e7a220f3",
+    "server_seed_hash": "070c01b227c13f3ce65cde00de5e6c1f90a17f0fc64742b6f0b2c2cb7ede33ea",
+    "final_hmac": "6adaca190d2ab238c3c4f3ce851c905eadc9845fab371d743790db3a21d29fe1",
+    "winner_index": 1207,
+    "winning_ticket": 6,
+    "drawn_at": "2026-12-06T21:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-9"
+}
