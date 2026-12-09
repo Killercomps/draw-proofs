@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 262,
+    "competition": "freebie-frenzie",
+    "title": "Freebie Frenzie",
+    "server_seed_hash": "7fbca7bfbd7fdedd8129033903e5336c57f88fac19aaa40b5b8169e9454c324e",
+    "entries_hash": "2eea3152a4f59037d0a7c891dafb49fb14a85f9d73c888e0ed448169179266a3",
+    "entry_count": 1998,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6713870,
+    "drand_round_expected_at": "2026-12-09T20:12:00Z",
+    "locked_at": "2026-12-09T20:10:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/freebie-frenzie/lock-entries/2eea3152a4f59037d0a7c891dafb49fb14a85f9d73c888e0ed448169179266a3.json"
+}
