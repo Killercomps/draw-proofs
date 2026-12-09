@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 262,
+    "competition": "freebie-frenzie",
+    "commitment_hash": "968cd33da2ec8466fe368d5f82283f7717daf8ff6e51c205ec684f33c443229d",
+    "entries_hash": "2eea3152a4f59037d0a7c891dafb49fb14a85f9d73c888e0ed448169179266a3",
+    "entry_count": 1998,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6713870,
+    "drand_randomness": "48cb9a555d6ec57afe863ff50c25c651c59708d2138a19ae66e4165aa2cf6506",
+    "server_seed": "0b9e5f98f7ff543febe0139e3adf7bc8f55e5613ceb43b6f7d5e4c07e19102ee",
+    "server_seed_hash": "7fbca7bfbd7fdedd8129033903e5336c57f88fac19aaa40b5b8169e9454c324e",
+    "final_hmac": "eff75cdb623d334ed36b5b466112783d64e50127424da1ff9db9be4a8f3dc967",
+    "winner_index": 1482,
+    "winning_ticket": 411,
+    "drawn_at": "2026-12-09T20:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/freebie-frenzie"
+}
