@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 429,
+    "competition": "au-vodka-gold-briefcase",
+    "commitment_hash": "ee6fbe5ed6b11cb7bb0292e6d3599a037e4ff0c634238da128e867412d62af94",
+    "entries_hash": "b683a5c12a94a496794aaf36ee6339e3f2268b702a9719d23874e58f7bcf09fb",
+    "entry_count": 6015,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725404,
+    "drand_randomness": "88b6d0532b38a28d25b675293ae1c887db739ddb5e0f18145dc34e4861deb078",
+    "server_seed": "934a282d4f1714f0b6946b971f6a1807f499b675617445bf0fef3a902f1e4286",
+    "server_seed_hash": "f09d8b4db7b421e7d4dd477da223a6851634a735c90b4e258e2dbc4cd9bc0a29",
+    "final_hmac": "c169a2b0ebe34828ec24349946fd5da94119a44d2d6f0e72920a0937e1b99e9d",
+    "winner_index": 302,
+    "winning_ticket": 496,
+    "drawn_at": "2026-12-13T20:19:26Z",
+    "proof_page": "https://killercomps.com/verify/draw/au-vodka-gold-briefcase"
+}
