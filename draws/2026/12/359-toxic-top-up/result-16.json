@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 359,
+    "competition": "toxic-top-up",
+    "commitment_hash": "099773e48bd43cfca24ba203901b83fa5ada78ad4ebfe63bbf194d2c8fcf3544",
+    "entries_hash": "24cc9f8117579450fd61ab019ed99fea70fa3caf7aab01f6f663ce15f3e05028",
+    "entry_count": 5222,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725398,
+    "drand_randomness": "1317adf07f43f0283718439111789b2dd59b3f028cb9d21da4c83add3f727e6d",
+    "server_seed": "529dfb7647d330bf9049f8e5c834d33eccb8f987e5e66c00a7dc890845f028c0",
+    "server_seed_hash": "52e544532b8f30fb3e652c2258c0ea0836f86374bbe6a7815d13656f224b8473",
+    "final_hmac": "fb52de33e859557234e906ae441df0ba64efb6f9f08a73dadeb5e5a5f8a3410f",
+    "winner_index": 297,
+    "winning_ticket": 549,
+    "drawn_at": "2026-12-13T20:16:30Z",
+    "proof_page": "https://killercomps.com/verify/draw/toxic-top-up"
+}
