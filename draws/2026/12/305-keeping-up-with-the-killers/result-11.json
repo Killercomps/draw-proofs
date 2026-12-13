@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 305,
+    "competition": "keeping-up-with-the-killers",
+    "commitment_hash": "568ae524906bbf163bf627e214a55f42b479f8dcb8d1d0f738aef29a6aec803a",
+    "entries_hash": "e395c981164dd29bb2cb4710c73873c6536b0e3398739b62ade4725e607d3ec1",
+    "entry_count": 406,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725383,
+    "drand_randomness": "c382ad935ad41e6ced7e9585747afb5309780bb223cc1af5ba95facb7f3fe37c",
+    "server_seed": "52a6ab38d119b1a67784399aa69483159b557550f5dfb6aa030a075b3cecbd33",
+    "server_seed_hash": "3e7f67f9d1671482082ba8006e9c0e148e6c70bc4e6ecb8f363ccacccdebae7c",
+    "final_hmac": "070f482a0cd1aa03f6137b5440e602c76dcba1a752382f3c18d1d7ef3ea0556e",
+    "winner_index": 190,
+    "winning_ticket": 232,
+    "drawn_at": "2026-12-13T20:08:54Z",
+    "proof_page": "https://killercomps.com/verify/draw/keeping-up-with-the-killers"
+}
