@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 266,
+    "competition": "sunken-riches",
+    "commitment_hash": "335726e6808b836916eeca4b88d0bebb03a538184a8fe5b1b9f4daf53eada34b",
+    "entries_hash": "6d8a7d595c3db9af3815ef3585d18fae25d0a267405d916ec98891f83dd886d0",
+    "entry_count": 973,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725375,
+    "drand_randomness": "0cc7c017031272f722619079164f1e15715a6774e0ce567492148d67f80ea715",
+    "server_seed": "570792c80b4b504dd401af74d5b741c2d0d4c40db97adab983d79c891ec54eef",
+    "server_seed_hash": "365e4576d38fb501d5b8bebe17fc59f0ab2924d5674784178888c9e2720ceaf3",
+    "final_hmac": "fa661eba5ac1e53bbdc41e0ffe1be979cc11a4a17f7c2d999e2a22d8b699b27d",
+    "winner_index": 812,
+    "winning_ticket": 16926,
+    "drawn_at": "2026-12-13T20:04:53Z",
+    "proof_page": "https://killercomps.com/verify/draw/sunken-riches"
+}
