@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 264,
+    "competition": "killers-lake-district-stay-for-2",
+    "commitment_hash": "dd673360f3ab98b7604db64ff0e8821840e9af2827441c1bf1fb32278d145b02",
+    "entries_hash": "36885992792523038c5b15e18dce6870a9ce401a44be804386508f12d60cbfe4",
+    "entry_count": 1135,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725416,
+    "drand_randomness": "06bc77b087d1fa5a0c44b7680e3b4de89c63f34eb283144c52e87ce394d6b8c0",
+    "server_seed": "63bf51827e71d2757b8c27f277b25ca632ff606c0e54f9eac1562b328f8cf262",
+    "server_seed_hash": "b502785206e7b2c1d9552664109e6e5484fa7d5dedc3a82732f342e0014731d8",
+    "final_hmac": "2713382a55359c22ce6b9b0099a869c09c08b1ef143331075107c9211d37a9d0",
+    "winner_index": 672,
+    "winning_ticket": 2998,
+    "drawn_at": "2026-12-13T20:27:19Z",
+    "proof_page": "https://killercomps.com/verify/draw/killers-lake-district-stay-for-2"
+}
