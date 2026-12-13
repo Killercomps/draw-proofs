@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 303,
+    "competition": "dear-santa",
+    "title": "🎅 DEAR SANTA… I WANT £250! 🎁",
+    "server_seed_hash": "10e43c05c13d3606634a90f120da9d507befc1eb9ef14f70e694e208bab41c1a",
+    "entries_hash": "08e225e80daa832d94e150f0cfece3987a44decb6fa988d032b2dad5aaa329fd",
+    "entry_count": 138,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725380,
+    "drand_round_expected_at": "2026-12-13T20:07:00Z",
+    "locked_at": "2026-12-13T20:06:18Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/dear-santa/lock-entries/08e225e80daa832d94e150f0cfece3987a44decb6fa988d032b2dad5aaa329fd.json"
+}
