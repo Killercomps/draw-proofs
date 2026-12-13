@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 328,
+    "competition": "copy-cat-Chronicles",
+    "title": "🐱 COPY CAT CHRONICLE'S",
+    "server_seed_hash": "a009210b4cb980d96c6a418b81cbc6f71f20a9e984fc3e09b665f56912edafe4",
+    "entries_hash": "1e41af1aa80a49733fb557c52d064f0c411d8252a36af410e209f5331c569242",
+    "entry_count": 500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725389,
+    "drand_round_expected_at": "2026-12-13T20:11:30Z",
+    "locked_at": "2026-12-13T20:10:50Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/copy-cat-Chronicles/lock-entries/1e41af1aa80a49733fb557c52d064f0c411d8252a36af410e209f5331c569242.json"
+}
