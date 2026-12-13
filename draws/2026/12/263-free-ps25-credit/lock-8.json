@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 263,
+    "competition": "free-ps25-credit",
+    "title": "Free £25 Credit",
+    "server_seed_hash": "78d7f5c053d6efe5db07145f8df7135537ed068ab3cc96f4a90cb4977be55be3",
+    "entries_hash": "b5c0d652b73d94fc1c043a566c155cd155ec140aea4266b01ed532b461d007dc",
+    "entry_count": 1999,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725372,
+    "drand_round_expected_at": "2026-12-13T20:03:00Z",
+    "locked_at": "2026-12-13T20:02:10Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/free-ps25-credit/lock-entries/b5c0d652b73d94fc1c043a566c155cd155ec140aea4266b01ed532b461d007dc.json"
+}
