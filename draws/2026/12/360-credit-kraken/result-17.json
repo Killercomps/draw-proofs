@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 360,
+    "competition": "credit-kraken",
+    "commitment_hash": "136edaa4052b2ebdb7010f0a05fe7f94d4c38e58fa7217c498475e7b1ae66d4c",
+    "entries_hash": "57f693108feeb251786545ab02ae63a6d97628d731fc98208594f09761d2fddb",
+    "entry_count": 2585,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725401,
+    "drand_randomness": "13fb2ef0a126466dc855cb1649074e48006e883df084bf87edc67c476e37c776",
+    "server_seed": "9401e89127061018b6b263c827471ef9713fbc4eed9a32f5961440a9fcb4a5b0",
+    "server_seed_hash": "70c930f1244dca90ff44fa17b3fce7e34eeed29eecaf9b2605c7f39cd33f256b",
+    "final_hmac": "139bc30b91f9d3946c82042b284d6c73962cd3993618c4e31f477745a5ed0632",
+    "winner_index": 829,
+    "winning_ticket": 3203,
+    "drawn_at": "2026-12-13T20:17:46Z",
+    "proof_page": "https://killercomps.com/verify/draw/credit-kraken"
+}
