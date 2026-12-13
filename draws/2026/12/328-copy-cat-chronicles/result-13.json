@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 328,
+    "competition": "copy-cat-Chronicles",
+    "commitment_hash": "03e32b91245e8d8ef11c5a38b2b50cec1161c3073cb655ba74b7f4a71bf03bec",
+    "entries_hash": "1e41af1aa80a49733fb557c52d064f0c411d8252a36af410e209f5331c569242",
+    "entry_count": 500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725389,
+    "drand_randomness": "cb105a265e9a7ab1f6905411187fdcc34fa5a66f2e8b8ef329e87f66d095ecbe",
+    "server_seed": "4b6481c9f67b35e9875d36da9dc059c08248e48677dfab08725d22f10cc326e6",
+    "server_seed_hash": "a009210b4cb980d96c6a418b81cbc6f71f20a9e984fc3e09b665f56912edafe4",
+    "final_hmac": "bef69d2fb96b85e7c237b884dc723257cd5e4fc0281f517482608f3ca7e3d841",
+    "winner_index": 34,
+    "winning_ticket": 35,
+    "drawn_at": "2026-12-13T20:11:47Z",
+    "proof_page": "https://killercomps.com/verify/draw/copy-cat-Chronicles"
+}
