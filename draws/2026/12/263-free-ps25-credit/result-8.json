@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 263,
+    "competition": "free-ps25-credit",
+    "commitment_hash": "8ec8822ba9c27b2ebb8de7679a38d0567a34c761c83d3d1feae577ff2ebda124",
+    "entries_hash": "b5c0d652b73d94fc1c043a566c155cd155ec140aea4266b01ed532b461d007dc",
+    "entry_count": 1999,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725372,
+    "drand_randomness": "f708e635834774d2502e109a9e9df5c41451dbb17e1466280db290f48bb581d8",
+    "server_seed": "4f0cae6e5a5e4a0bc9e116390db457564d03af130f6b54b91b425ca2ab5af852",
+    "server_seed_hash": "78d7f5c053d6efe5db07145f8df7135537ed068ab3cc96f4a90cb4977be55be3",
+    "final_hmac": "c9b147215cb3b523a7079080f9a81d0c44bd7e5d5c1891cb55868e35af053ab6",
+    "winner_index": 679,
+    "winning_ticket": 681,
+    "drawn_at": "2026-12-13T20:03:18Z",
+    "proof_page": "https://killercomps.com/verify/draw/free-ps25-credit"
+}
