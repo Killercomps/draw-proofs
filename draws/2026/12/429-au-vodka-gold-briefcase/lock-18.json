@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 429,
+    "competition": "au-vodka-gold-briefcase",
+    "title": "💼 AU Vodka Cocktail Briefcase Gift Set",
+    "server_seed_hash": "f09d8b4db7b421e7d4dd477da223a6851634a735c90b4e258e2dbc4cd9bc0a29",
+    "entries_hash": "b683a5c12a94a496794aaf36ee6339e3f2268b702a9719d23874e58f7bcf09fb",
+    "entry_count": 6015,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725404,
+    "drand_round_expected_at": "2026-12-13T20:19:00Z",
+    "locked_at": "2026-12-13T20:18:13Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/au-vodka-gold-briefcase/lock-entries/b683a5c12a94a496794aaf36ee6339e3f2268b702a9719d23874e58f7bcf09fb.json"
+}
