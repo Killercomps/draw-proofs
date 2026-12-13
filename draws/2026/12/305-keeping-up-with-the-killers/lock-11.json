@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 305,
+    "competition": "keeping-up-with-the-killers",
+    "title": "🐊 KEEPING UP WITH THE KILLERS",
+    "server_seed_hash": "3e7f67f9d1671482082ba8006e9c0e148e6c70bc4e6ecb8f363ccacccdebae7c",
+    "entries_hash": "e395c981164dd29bb2cb4710c73873c6536b0e3398739b62ade4725e607d3ec1",
+    "entry_count": 406,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725383,
+    "drand_round_expected_at": "2026-12-13T20:08:30Z",
+    "locked_at": "2026-12-13T20:07:35Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/keeping-up-with-the-killers/lock-entries/e395c981164dd29bb2cb4710c73873c6536b0e3398739b62ade4725e607d3ec1.json"
+}
