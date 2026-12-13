@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 358,
+    "competition": "christmas-movie-night",
+    "title": "🎬 Christmas Movie Night",
+    "server_seed_hash": "5f32cc3108c56d39fdb124a1531da8fe57a6748bc65b2d1d87c49940c4171f9e",
+    "entries_hash": "afb2dbb6ee29038097d909185c53206db8cb9a835a13e774060bf9cf1e3a6a1e",
+    "entry_count": 1138,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725395,
+    "drand_round_expected_at": "2026-12-13T20:14:30Z",
+    "locked_at": "2026-12-13T20:13:53Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/christmas-movie-night/lock-entries/afb2dbb6ee29038097d909185c53206db8cb9a835a13e774060bf9cf1e3a6a1e.json"
+}
