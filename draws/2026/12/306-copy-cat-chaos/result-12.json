@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 306,
+    "competition": "copy-cat-chaos",
+    "commitment_hash": "d40484b692fb2788299a0ce507086abba0e65a2b071dd64f6c6f2368c2ea5dae",
+    "entries_hash": "7928efd79f25b92ca986abcc7f08971b2e3eed506615f4ffa6195056d2420a2b",
+    "entry_count": 500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725386,
+    "drand_randomness": "e8844735b0ce194d9903eb176cb650fc077d070144e00231d5edb3cf9695be9c",
+    "server_seed": "185120ec1eb622b013191b23678b5d561ab43ea7dea4997355807b7dec0f3d38",
+    "server_seed_hash": "43bc5c88476ba23123b6e1f9ea6e69a2d24ed99a7bcecb62df802fb8e4c03652",
+    "final_hmac": "7a8e8599cdf5a4b422d1d42efef513d6efc381bbc0e5257a90f6cd3c28edbe95",
+    "winner_index": 475,
+    "winning_ticket": 476,
+    "drawn_at": "2026-12-13T20:10:18Z",
+    "proof_page": "https://killercomps.com/verify/draw/copy-cat-chaos"
+}
