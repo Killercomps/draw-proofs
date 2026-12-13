@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 357,
+    "competition": "cold-cash",
+    "title": "❄️ Cold Cash",
+    "server_seed_hash": "5420de3c4a8abbc2283df18d9abbab5fc18bdd3190a377f4b850ce324975e971",
+    "entries_hash": "d8bb9e4fc68d9a3d6bdc886f9c9939717194bfb5358e72e41dade18c3fbc996d",
+    "entry_count": 9078,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725392,
+    "drand_round_expected_at": "2026-12-13T20:13:00Z",
+    "locked_at": "2026-12-13T20:12:16Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/cold-cash/lock-entries/d8bb9e4fc68d9a3d6bdc886f9c9939717194bfb5358e72e41dade18c3fbc996d.json"
+}
