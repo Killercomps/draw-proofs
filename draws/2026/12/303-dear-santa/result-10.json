@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 303,
+    "competition": "dear-santa",
+    "commitment_hash": "0ad5a54725cb247e1175a7d3f752b87deef6c1111a9b41307fafce94f4892281",
+    "entries_hash": "08e225e80daa832d94e150f0cfece3987a44decb6fa988d032b2dad5aaa329fd",
+    "entry_count": 138,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725380,
+    "drand_randomness": "e3b82728e29e2f43c530502a9e39017441f51107d751a0661245a7574743ca5f",
+    "server_seed": "06f88a6c42764958262076a5a7f58f91cec5401973ded9c409b5ea53872aedc0",
+    "server_seed_hash": "10e43c05c13d3606634a90f120da9d507befc1eb9ef14f70e694e208bab41c1a",
+    "final_hmac": "3f5487a68269ffec5d9c6f1d367caf389253f5731629e88cd1ea1a2e9d394556",
+    "winner_index": 64,
+    "winning_ticket": 332,
+    "drawn_at": "2026-12-13T20:07:20Z",
+    "proof_page": "https://killercomps.com/verify/draw/dear-santa"
+}
