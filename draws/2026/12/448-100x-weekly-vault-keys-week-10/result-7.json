@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 448,
+    "competition": "100x-weekly-vault-keys-week-10",
+    "commitment_hash": "5af3cf8e9a682497a41197579a58a6834e803f57ba5eda1ca519bd9701ce4db0",
+    "entries_hash": "207844746df2676ccbebbfafcd7cea40ec83648e293083456d50d865c2ed7e8d",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725330,
+    "drand_randomness": "11e27bcb835b282899d1f9016e48eaf21cf289b3394037d71197d32a4abac6f7",
+    "server_seed": "f2be6e245805f198084af67249af4d052e4c4d551c1352930a978920e6ff7ad3",
+    "server_seed_hash": "d5c29336ea592e4e9491645c0ae4c2fa962d9876859383a8c12430e19df76d14",
+    "final_hmac": "941189613bd2cee9724f59a217a8c90baa5a09022340420c4e44d3b494bb47cd",
+    "winner_index": 498,
+    "winning_ticket": 663,
+    "drawn_at": "2026-12-13T19:42:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-10"
+}
