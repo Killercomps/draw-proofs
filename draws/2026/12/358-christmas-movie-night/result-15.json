@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 358,
+    "competition": "christmas-movie-night",
+    "commitment_hash": "dd1effb8567bbb8d20e40fa55c65b05eb16bc18ab9d75dd5318305178f90775c",
+    "entries_hash": "afb2dbb6ee29038097d909185c53206db8cb9a835a13e774060bf9cf1e3a6a1e",
+    "entry_count": 1138,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725395,
+    "drand_randomness": "78551a13fbbb8ad6bfd22e93c49d8ee071ac436fbfb510332e9b34ff47261382",
+    "server_seed": "e9cb65cf544b06d003620531761bb535d95e4ed2ae239147496328a9e7b16e79",
+    "server_seed_hash": "5f32cc3108c56d39fdb124a1531da8fe57a6748bc65b2d1d87c49940c4171f9e",
+    "final_hmac": "a15453a270337f5a5b5d239bfc1c0c0e91c84cd363e683246b1169e59d182fb4",
+    "winner_index": 705,
+    "winning_ticket": 4506,
+    "drawn_at": "2026-12-13T20:14:48Z",
+    "proof_page": "https://killercomps.com/verify/draw/christmas-movie-night"
+}
