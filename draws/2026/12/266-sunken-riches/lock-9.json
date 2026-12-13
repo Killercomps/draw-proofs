@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 266,
+    "competition": "sunken-riches",
+    "title": "Sunken Riches",
+    "server_seed_hash": "365e4576d38fb501d5b8bebe17fc59f0ab2924d5674784178888c9e2720ceaf3",
+    "entries_hash": "6d8a7d595c3db9af3815ef3585d18fae25d0a267405d916ec98891f83dd886d0",
+    "entry_count": 973,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725375,
+    "drand_round_expected_at": "2026-12-13T20:04:30Z",
+    "locked_at": "2026-12-13T20:03:42Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/sunken-riches/lock-entries/6d8a7d595c3db9af3815ef3585d18fae25d0a267405d916ec98891f83dd886d0.json"
+}
