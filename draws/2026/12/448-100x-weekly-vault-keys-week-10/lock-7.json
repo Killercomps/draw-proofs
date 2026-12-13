@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 448,
+    "competition": "100x-weekly-vault-keys-week-10",
+    "title": "Santa’s Weekly Vault Key Giveaway! 🎅🔑 - Week 10",
+    "server_seed_hash": "d5c29336ea592e4e9491645c0ae4c2fa962d9876859383a8c12430e19df76d14",
+    "entries_hash": "207844746df2676ccbebbfafcd7cea40ec83648e293083456d50d865c2ed7e8d",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725330,
+    "drand_round_expected_at": "2026-12-13T19:42:00Z",
+    "locked_at": "2026-12-13T19:40:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-10/lock-entries/207844746df2676ccbebbfafcd7cea40ec83648e293083456d50d865c2ed7e8d.json"
+}
