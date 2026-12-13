@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 357,
+    "competition": "cold-cash",
+    "commitment_hash": "94d937faff493742991591341852eec0119ff83764ca93210e5f933d7c8abb09",
+    "entries_hash": "d8bb9e4fc68d9a3d6bdc886f9c9939717194bfb5358e72e41dade18c3fbc996d",
+    "entry_count": 9078,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725392,
+    "drand_randomness": "d3e62006b2785a807855d6397f2308d60560458bbc409162f3dc700309565ccb",
+    "server_seed": "734ef8659bcf80c3987cc137fceaffdac4bcf33ae0e40477cabcc0a3a4a2312b",
+    "server_seed_hash": "5420de3c4a8abbc2283df18d9abbab5fc18bdd3190a377f4b850ce324975e971",
+    "final_hmac": "0cf4930b679c8d5a693eb29ac0df2d5f117a4796dc10b5bbd4d2240606559024",
+    "winner_index": 4257,
+    "winning_ticket": 6995,
+    "drawn_at": "2026-12-13T20:13:20Z",
+    "proof_page": "https://killercomps.com/verify/draw/cold-cash"
+}
