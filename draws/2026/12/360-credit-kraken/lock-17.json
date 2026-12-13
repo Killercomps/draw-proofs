@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 360,
+    "competition": "credit-kraken",
+    "title": "🐙 Credit Kraken",
+    "server_seed_hash": "70c930f1244dca90ff44fa17b3fce7e34eeed29eecaf9b2605c7f39cd33f256b",
+    "entries_hash": "57f693108feeb251786545ab02ae63a6d97628d731fc98208594f09761d2fddb",
+    "entry_count": 2585,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725401,
+    "drand_round_expected_at": "2026-12-13T20:17:30Z",
+    "locked_at": "2026-12-13T20:16:44Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/credit-kraken/lock-entries/57f693108feeb251786545ab02ae63a6d97628d731fc98208594f09761d2fddb.json"
+}
