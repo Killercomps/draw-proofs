@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 264,
+    "competition": "killers-lake-district-stay-for-2",
+    "title": "Killers Lake District Stay for 2 🏞️❤️",
+    "server_seed_hash": "b502785206e7b2c1d9552664109e6e5484fa7d5dedc3a82732f342e0014731d8",
+    "entries_hash": "36885992792523038c5b15e18dce6870a9ce401a44be804386508f12d60cbfe4",
+    "entry_count": 1135,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6725416,
+    "drand_round_expected_at": "2026-12-13T20:25:00Z",
+    "locked_at": "2026-12-13T20:24:04Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/killers-lake-district-stay-for-2/lock-entries/36885992792523038c5b15e18dce6870a9ce401a44be804386508f12d60cbfe4.json"
+}
