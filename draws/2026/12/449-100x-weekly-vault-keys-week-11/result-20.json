@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 449,
+    "competition": "100x-weekly-vault-keys-week-11",
+    "commitment_hash": "d00f1ffce344575f46e1382ca56ae0be544f833d8b542e198d064b757d525894",
+    "entries_hash": "af116ad5c51de433fff04657fb189ba96e8c47f1f70ca2c74fe5458078412d02",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6745670,
+    "drand_randomness": "a1eb7cb761a9c61ca22beb45ccf6126e432eb184f0b5efcf1612cdf74c37a113",
+    "server_seed": "a01c9dcb12767d5958c49cc7f37d47d103926e2ac15206ef5ed7d4c87347155f",
+    "server_seed_hash": "d0b008589ca70a46d7c7668b5763673edbc5c51ee820061a4377829c97d3dd8b",
+    "final_hmac": "eb4a7880492dab1eeb8f02c7bd11fdfccdc2d4579b4cb3e91ddfb6a13462e8e8",
+    "winner_index": 637,
+    "winning_ticket": 748,
+    "drawn_at": "2026-12-20T21:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-11"
+}
