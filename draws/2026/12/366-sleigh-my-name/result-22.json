@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 366,
+    "competition": "sleigh-my-name",
+    "commitment_hash": "c7c1ba5427a52cb95cbe6af9bdf768a4b132a64540a6cf5acbeb693c7cb287cf",
+    "entries_hash": "da4330adb2d57ac3b1bc78537b85bf980e12597423afa6cfd92e6cf6c70cace7",
+    "entry_count": 1394,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_randomness": "448caae95f4be6130d5a26ac81e78fb84a15748cc15baa48c7825d2017d42393",
+    "server_seed": "80e62867a031dd6dfdc3eaee74f595974ba451403610d15218e15f308fbd89a9",
+    "server_seed_hash": "2a63dfc4c4598d3d3c56e603ae49c0db844a1cb591069b65fa5a8540e8d3a9da",
+    "final_hmac": "f37d1a18c714b9e18f29edcdead8693014eff764de9a99b39fd66e52e17a995c",
+    "winner_index": 688,
+    "winning_ticket": 3533,
+    "drawn_at": "2026-12-27T20:12:05Z",
+    "proof_page": "https://killercomps.com/verify/draw/sleigh-my-name"
+}
