@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 368,
+    "competition": "north-east-17",
+    "title": "🎤 North East 17 – Won't You Pay Another Day",
+    "server_seed_hash": "a3eb18c5c2fa3279900dd9985a0f80ead2deb482e804e52b914878c3de65b0d7",
+    "entries_hash": "5e765091370747859030c071a6180be9b921b100f5f2705d350e1c178146a5d4",
+    "entry_count": 558,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_round_expected_at": "2026-12-27T20:12:00Z",
+    "locked_at": "2026-12-27T20:10:06Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/north-east-17/lock-entries/5e765091370747859030c071a6180be9b921b100f5f2705d350e1c178146a5d4.json"
+}
