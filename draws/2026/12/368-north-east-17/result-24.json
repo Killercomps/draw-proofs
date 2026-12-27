@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 368,
+    "competition": "north-east-17",
+    "commitment_hash": "25f698d425da4f1c0865757ac106e4db428bc234f5be90157f7da6b5dca8c69a",
+    "entries_hash": "5e765091370747859030c071a6180be9b921b100f5f2705d350e1c178146a5d4",
+    "entry_count": 558,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_randomness": "448caae95f4be6130d5a26ac81e78fb84a15748cc15baa48c7825d2017d42393",
+    "server_seed": "c7a612ef6ec65d3bab99898a5f8b71554076f7b5b02fd33cb3000d9e31c96c29",
+    "server_seed_hash": "a3eb18c5c2fa3279900dd9985a0f80ead2deb482e804e52b914878c3de65b0d7",
+    "final_hmac": "8d6363e1bb369900a22e133701c91a5b868c640e479b0504177cb5da15450e5b",
+    "winner_index": 394,
+    "winning_ticket": 1805,
+    "drawn_at": "2026-12-27T20:12:09Z",
+    "proof_page": "https://killercomps.com/verify/draw/north-east-17"
+}
