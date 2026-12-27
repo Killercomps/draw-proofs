@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 367,
+    "competition": "the-grinch-who-stole-my-winnings",
+    "commitment_hash": "dc503933a34a8d6821a34d523da0eb0e2d60ab98203e08d287a769a7136ec8d8",
+    "entries_hash": "d6807f0351b5d76fb22737cffe0583ddf242e0346cf37efc2fc86c6e9dacb628",
+    "entry_count": 1951,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_randomness": "448caae95f4be6130d5a26ac81e78fb84a15748cc15baa48c7825d2017d42393",
+    "server_seed": "03fcda97b40327b277ffcf93e589770921dde582be9b1466eda7d852e05a6bf7",
+    "server_seed_hash": "1df4378a275d6f3fd6f330339efa8b455a5580413be4ca94720cac46deccd34d",
+    "final_hmac": "518be728ff15eb29fa3dee755996d59ac25a7a8594c9cc29a9c0be8027771c5c",
+    "winner_index": 601,
+    "winning_ticket": 2991,
+    "drawn_at": "2026-12-27T20:12:07Z",
+    "proof_page": "https://killercomps.com/verify/draw/the-grinch-who-stole-my-winnings"
+}
