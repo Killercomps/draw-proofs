@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 365,
+    "competition": "elf-and-safety",
+    "commitment_hash": "7c453961a2fa66caf624b251d85ec3e8f06f91d4556ad643ff815629cd12ef32",
+    "entries_hash": "200ed66fd87e762b193a0a0d901cc0023841fbc8a792904e0642ab666031dbce",
+    "entry_count": 10137,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_randomness": "448caae95f4be6130d5a26ac81e78fb84a15748cc15baa48c7825d2017d42393",
+    "server_seed": "b6ca373254f7655c76212d3f252b6fc4f7d39d52d1a4771c49ad84e212a58406",
+    "server_seed_hash": "af6b7e2eca68fca13ee2e7d12b4ad2e014fb4eb1f02d9b391e965c7633b1dba8",
+    "final_hmac": "8bf30a858fae9435ac399fae5d1b06f8514a300ef4df33e80b860c46d4f2d40d",
+    "winner_index": 2817,
+    "winning_ticket": 27099,
+    "drawn_at": "2026-12-27T20:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/elf-and-safety"
+}
