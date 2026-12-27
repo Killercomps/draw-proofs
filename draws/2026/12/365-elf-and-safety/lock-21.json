@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 365,
+    "competition": "elf-and-safety",
+    "title": "🦺 Elf & Safety",
+    "server_seed_hash": "af6b7e2eca68fca13ee2e7d12b4ad2e014fb4eb1f02d9b391e965c7633b1dba8",
+    "entries_hash": "200ed66fd87e762b193a0a0d901cc0023841fbc8a792904e0642ab666031dbce",
+    "entry_count": 10137,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_round_expected_at": "2026-12-27T20:12:00Z",
+    "locked_at": "2026-12-27T20:10:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/elf-and-safety/lock-entries/200ed66fd87e762b193a0a0d901cc0023841fbc8a792904e0642ab666031dbce.json"
+}
