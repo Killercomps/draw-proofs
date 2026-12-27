@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 366,
+    "competition": "sleigh-my-name",
+    "title": "🛷 Sleigh My Name, Bitch",
+    "server_seed_hash": "2a63dfc4c4598d3d3c56e603ae49c0db844a1cb591069b65fa5a8540e8d3a9da",
+    "entries_hash": "da4330adb2d57ac3b1bc78537b85bf980e12597423afa6cfd92e6cf6c70cace7",
+    "entry_count": 1394,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_round_expected_at": "2026-12-27T20:12:00Z",
+    "locked_at": "2026-12-27T20:10:04Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/sleigh-my-name/lock-entries/da4330adb2d57ac3b1bc78537b85bf980e12597423afa6cfd92e6cf6c70cace7.json"
+}
