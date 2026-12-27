@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 453,
+    "competition": "100x-weekly-vault-keys-week-12",
+    "title": "Weekly Vault Key Giveaway! 🔑 - Week 12",
+    "server_seed_hash": "127197e7e5a895344bebca8a41f2cc58a06dbbc002a11e58a7ac81162619382e",
+    "entries_hash": "30ffac672a996a75c2d5c5184996580ec35b98c3794b6060bf404dd400c958a4",
+    "entry_count": 1500,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765830,
+    "drand_round_expected_at": "2026-12-27T21:12:00Z",
+    "locked_at": "2026-12-27T21:10:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/100x-weekly-vault-keys-week-12/lock-entries/30ffac672a996a75c2d5c5184996580ec35b98c3794b6060bf404dd400c958a4.json"
+}
