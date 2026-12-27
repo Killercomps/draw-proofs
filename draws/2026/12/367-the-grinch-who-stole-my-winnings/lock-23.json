@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 367,
+    "competition": "the-grinch-who-stole-my-winnings",
+    "title": "💚 The Grinch Who Stole My Winnings",
+    "server_seed_hash": "1df4378a275d6f3fd6f330339efa8b455a5580413be4ca94720cac46deccd34d",
+    "entries_hash": "d6807f0351b5d76fb22737cffe0583ddf242e0346cf37efc2fc86c6e9dacb628",
+    "entry_count": 1951,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6765710,
+    "drand_round_expected_at": "2026-12-27T20:12:00Z",
+    "locked_at": "2026-12-27T20:10:05Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/the-grinch-who-stole-my-winnings/lock-entries/d6807f0351b5d76fb22737cffe0583ddf242e0346cf37efc2fc86c6e9dacb628.json"
+}
