@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 308,
+    "competition": "a-roof-for-a-reason-win-10k-of-roofing-work",
+    "title": "A Roof for a Reason — Win £10,000 of Roofing Work",
+    "server_seed_hash": "ef86ea919da707a301d06cea755e77ba466431d0e36a3624182dc1b217824784",
+    "entries_hash": "8cdd5f79a757e1a0920871225f654499e06fbad39e8e12de83ee15c864cd8c5a",
+    "entry_count": 182,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6774450,
+    "drand_round_expected_at": "2026-12-30T21:02:00Z",
+    "locked_at": "2026-12-30T21:01:22Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/a-roof-for-a-reason-win-10k-of-roofing-work/lock-entries/8cdd5f79a757e1a0920871225f654499e06fbad39e8e12de83ee15c864cd8c5a.json"
+}
