@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 308,
+    "competition": "a-roof-for-a-reason-win-10k-of-roofing-work",
+    "commitment_hash": "c6a97f758f58f09a929c751764c7bd40538fa470852bc73262d7d45ff1f67b54",
+    "entries_hash": "8cdd5f79a757e1a0920871225f654499e06fbad39e8e12de83ee15c864cd8c5a",
+    "entry_count": 182,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6774450,
+    "drand_randomness": "c067dceb50733ffe87c1852b10e362e764e451706c3de1963763a60945e64dc0",
+    "server_seed": "56df77e478db4906fdf1198978fea99357e4e16b92559c1d87c59ac15f92673c",
+    "server_seed_hash": "ef86ea919da707a301d06cea755e77ba466431d0e36a3624182dc1b217824784",
+    "final_hmac": "0bd5aff51cf21f3f2ffd1b38324e02a33deb41cf9574b0f47fb8b307d10b44ec",
+    "winner_index": 5,
+    "winning_ticket": 81,
+    "drawn_at": "2026-12-30T21:02:42Z",
+    "proof_page": "https://killercomps.com/verify/draw/a-roof-for-a-reason-win-10k-of-roofing-work"
+}
