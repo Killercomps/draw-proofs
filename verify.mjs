@@ -12,7 +12,7 @@
 // GitHub repo, and the entry list (which has names, so it is not on GitHub)
 // from the site.
 
-import { createHash, createHmac } from 'node:crypto';
+import { createHash, createHmac, createPublicKey, verify as cryptoVerify } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const RELAYS = ['https://api.drand.sh', 'https://drand.cloudflare.com'];
@@ -123,6 +123,187 @@ async function calendarHolds(stamp) {
   return { ok: r.ok || (r.status === 404 && /pending/i.test(body)), why: r.ok ? 'in Bitcoin' : `HTTP ${r.status} ${body.trim().slice(0, 60)}` };
 }
 
+// ---- RFC 3161: a certificate authority's signed "this existed at" --------
+//
+// From 31 Dec 2026 each lock also carries receipts from DigiCert and Sectigo
+// (lock-<n>.json.<provider>.tsr). Unlike a calendar stamp, a receipt needs no
+// one to be asked: it is checked here from its own bytes — the hash it covers,
+// the authority's signature, and its certificate chain up to a pinned root key
+// (SHA-256 of the root's SubjectPublicKeyInfo; compare with the CA's own root).
+const TSA_ROOTS = {
+  '59df317bfa9f4f0ab7ca514d7772296aa2c765b87664d08b96e57399e364729c': 'DigiCert Trusted Root G4',
+  'a4db8668c6796ebf476ddc5ace453a9260dbd4dbb09f51ecec9a839003824795': 'Sectigo Public Time Stamping Root R46',
+};
+const TSA_PROVIDERS = ['digicert', 'sectigo'];
+const DER_HASH = { '2.16.840.1.101.3.4.2.1': 'sha256', '2.16.840.1.101.3.4.2.2': 'sha384', '2.16.840.1.101.3.4.2.3': 'sha512' };
+const RSA_SIG = { '1.2.840.113549.1.1.11': 'sha256', '1.2.840.113549.1.1.12': 'sha384', '1.2.840.113549.1.1.13': 'sha512' };
+const OID_RSA = '1.2.840.113549.1.1.1';
+const EKU_TIMESTAMPING = Buffer.from('06082b06010505070308', 'hex');
+
+function derNode(b, at = 0, limit = b.length) {
+  if (at + 2 > limit) throw new Error('DER: truncated');
+  const tag = b[at];
+  let len = b[at + 1];
+  let cs = at + 2;
+  if (len & 0x80) {
+    const n = len & 0x7f;
+    if (n === 0 || n > 4 || cs + n > limit) throw new Error('DER: bad length');
+    len = 0;
+    for (let i = 0; i < n; i++) len = len * 256 + b[cs + i];
+    cs += n;
+  }
+  if (cs + len > limit) throw new Error('DER: content runs past its parent');
+  return { tag, hs: at, cs, end: cs + len };
+}
+function derKids(b, n) {
+  const out = [];
+  for (let at = n.cs; at < n.end;) { const c = derNode(b, at, n.end); out.push(c); at = c.end; }
+  return out;
+}
+function derExpect(b, n, tag) {
+  if (n.tag !== tag) throw new Error(`DER: expected tag 0x${tag.toString(16)}, found 0x${n.tag.toString(16)}`);
+  return derKids(b, n);
+}
+const derRaw = (b, n) => b.subarray(n.hs, n.end);
+const derContent = (b, n) => b.subarray(n.cs, n.end);
+function derOid(b, n) {
+  if (n.tag !== 0x06) throw new Error('DER: expected an OID');
+  const c = derContent(b, n);
+  const parts = [Math.min(Math.floor(c[0] / 40), 2), c[0] >= 80 ? c[0] - 80 : c[0] % 40];
+  let v = 0;
+  for (const ch of c.subarray(1)) { v = v * 128 + (ch & 0x7f); if (!(ch & 0x80)) { parts.push(v); v = 0; } }
+  return parts.join('.');
+}
+function derTime(b, n) {
+  const s = derContent(b, n).toString('ascii');
+  let m;
+  if (n.tag === 0x17 && (m = s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})Z$/))) {
+    const y = Number(m[1]);
+    return Date.UTC(y < 50 ? 2000 + y : 1900 + y, m[2] - 1, m[3], m[4], m[5], m[6]);
+  }
+  if (n.tag === 0x18 && (m = s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\.\d+)?Z$/))) {
+    return Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) + (m[7] ? Number(`0${m[7]}`) * 1000 : 0);
+  }
+  throw new Error('DER: unreadable time');
+}
+function rsaVerify(data, sig, spki, hash) {
+  if (!hash || hash === 'unsupported') return false;
+  try {
+    return cryptoVerify(hash, data, createPublicKey({ key: Buffer.from(spki), format: 'der', type: 'spki' }), sig);
+  } catch { return false; }
+}
+function readCert(c) {
+  const cert = derExpect(c, derNode(c), 0x30);
+  const tbs = derExpect(c, cert[0], 0x30);
+  const i = tbs[0].tag === 0xa0 ? 1 : 0;
+  const validity = derKids(c, tbs[i + 3]);
+  const out = {
+    raw: c, tbs: derRaw(c, cert[0]), serial: Buffer.from(derContent(c, tbs[i])).toString('hex').replace(/^(00)+/, ''),
+    issuer: derRaw(c, tbs[i + 2]), subject: derRaw(c, tbs[i + 4]), spki: derRaw(c, tbs[i + 5]),
+    notBefore: derTime(c, validity[0]), notAfter: derTime(c, validity[1]),
+    sigHash: RSA_SIG[derOid(c, derKids(c, cert[1])[0])] ?? 'unsupported',
+    sig: derContent(c, cert[2]).subarray(1), timestamping: false, ski: null, cn: '?',
+  };
+  for (const rdn of derKids(c, tbs[i + 4])) for (const atv of derKids(c, rdn)) {
+    const p = derKids(c, atv);
+    if (derOid(c, p[0]) === '2.5.4.3') out.cn = derContent(c, p[1]).toString('utf8');
+  }
+  for (const n of tbs.slice(i + 6)) {
+    if (n.tag !== 0xa3) continue;
+    for (const ext of derKids(c, derKids(c, n)[0])) {
+      const p = derKids(c, ext);
+      const value = derContent(c, p[p.length - 1]);
+      const o = derOid(c, p[0]);
+      if (o === '2.5.29.37') out.timestamping = value.includes(EKU_TIMESTAMPING);
+      else if (o === '2.5.29.14') out.ski = Buffer.from(derContent(value, derNode(value))).toString('hex');
+    }
+  }
+  return out;
+}
+// Throws on anything that does not check out; returns { time (ms), accuracy (ms), signer, root }.
+function verifyTsr(b, digestHex) {
+  const resp = derExpect(b, derNode(b), 0x30);
+  const status = derExpect(b, resp[0], 0x30);
+  if (![0, 1].includes(derContent(b, status[0]).readUIntBE(0, derContent(b, status[0]).length))) throw new Error('the authority did not grant the timestamp');
+  const ci = derExpect(b, resp[1], 0x30);
+  if (derOid(b, ci[0]) !== '1.2.840.113549.1.7.2') throw new Error('token is not SignedData');
+  const sd = derExpect(b, derKids(b, ci[1])[0], 0x30);
+  const encap = derExpect(b, sd[2], 0x30);
+  if (derOid(b, encap[0]) !== '1.2.840.113549.1.9.16.1.4') throw new Error('token does not carry a TSTInfo');
+  const tstBytes = derContent(b, derKids(b, encap[1])[0]);
+  let certs = [];
+  let signerInfos = null;
+  for (const n of sd.slice(3)) {
+    if (n.tag === 0xa0) certs = derKids(b, n).filter((c) => c.tag === 0x30).map((c) => readCert(derRaw(b, c)));
+    else if (n.tag === 0x31) signerInfos = derKids(b, n);
+  }
+  if (!signerInfos?.length) throw new Error('token has no signer');
+
+  const t = tstBytes;
+  const tst = derExpect(t, derNode(t), 0x30);
+  const imprint = derExpect(t, tst[2], 0x30);
+  if (derOid(t, derKids(t, imprint[0])[0]) !== '2.16.840.1.101.3.4.2.1') throw new Error('the receipt does not use SHA-256');
+  if (Buffer.from(derContent(t, imprint[1])).toString('hex') !== digestHex) throw new Error('the receipt is for a different file');
+  const time = derTime(t, tst[4]);
+  let accuracy = 1000;
+  for (const n of tst.slice(5)) {
+    if (n.tag !== 0x30) continue;
+    let acc = 0;
+    for (const x of derKids(t, n)) {
+      const c = derContent(t, x);
+      const v = c.length ? c.readUIntBE(0, c.length) : 0;
+      acc += x.tag === 0x02 ? v * 1000 : x.tag === 0x80 ? v : x.tag === 0x81 ? v / 1000 : 0;
+    }
+    if (acc > 0) accuracy = acc;
+  }
+
+  const si = derExpect(b, signerInfos[0], 0x30);
+  const digestAlg = DER_HASH[derOid(b, derKids(b, si[2])[0])];
+  if (si[3].tag !== 0xa0) throw new Error('signer has no signed attributes');
+  const signedAttrs = Buffer.concat([Buffer.from([0x31]), derRaw(b, si[3]).subarray(1)]);
+  const sigAlg = derOid(b, derKids(b, si[4])[0]);
+  const hashFn = sigAlg === OID_RSA ? digestAlg : RSA_SIG[sigAlg];
+  if (!digestAlg || !hashFn) throw new Error(`unsupported signature algorithm ${sigAlg}`);
+  let md = null;
+  let ct = null;
+  for (const attr of derKids(b, si[3])) {
+    const p = derKids(b, attr);
+    const val = derKids(b, p[1])[0];
+    const o = derOid(b, p[0]);
+    if (o === '1.2.840.113549.1.9.4') md = Buffer.from(derContent(b, val)).toString('hex');
+    else if (o === '1.2.840.113549.1.9.3') ct = derOid(b, val);
+  }
+  if (ct !== '1.2.840.113549.1.9.16.1.4' || md !== createHash(digestAlg).update(tstBytes).digest('hex')) {
+    throw new Error('the signed attributes do not match the timestamp');
+  }
+
+  let signer = null;
+  const sid = si[1];
+  if (sid.tag === 0x30) {
+    const p = derKids(b, sid);
+    const issuer = derRaw(b, p[0]);
+    const serial = Buffer.from(derContent(b, p[1])).toString('hex').replace(/^(00)+/, '');
+    signer = certs.find((c) => c.issuer.equals(issuer) && c.serial === serial) ?? null;
+  } else if (sid.tag === 0x80) {
+    const ski = Buffer.from(derContent(b, sid)).toString('hex');
+    signer = certs.find((c) => c.ski === ski) ?? null;
+  }
+  if (!signer) throw new Error('the signing certificate is not in the receipt');
+  if (!rsaVerify(signedAttrs, derContent(b, si[5]), signer.spki, hashFn)) throw new Error("the authority's signature does not match");
+  if (!signer.timestamping) throw new Error('the signing certificate is not for timestamping');
+
+  let cur = signer;
+  for (let depth = 0; depth < 6; depth++) {
+    if (time < cur.notBefore || time > cur.notAfter) throw new Error(`certificate '${cur.cn}' was not valid at the stamped time`);
+    const root = TSA_ROOTS[createHash('sha256').update(cur.spki).digest('hex')];
+    if (root) return { time, accuracy, signer: signer.cn, root };
+    const next = certs.find((c) => c.subject.equals(cur.issuer) && !c.raw.equals(cur.raw) && rsaVerify(cur.tbs, cur.sig, c.spki, cur.sigHash));
+    if (!next) break;
+    cur = next;
+  }
+  throw new Error('the certificate chain does not reach a trusted root');
+}
+
 function args(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
@@ -219,12 +400,32 @@ async function main() {
     check("Lock's own locked_at is before its round (our note, not the proof)", lockedAt < roundAt,
       `locked ${iso(lockedAt)}, round ${iso(roundAt)}`);
 
-    // 5b. The proof: an independent calendar had this exact lock file before the round.
+    // 5b. The proof: an independent authority had this exact lock file before the round.
+    const confirmed = [];
+    for (const provider of TSA_PROVIDERS) {
+      let bytes = null;
+      try {
+        bytes = await loadBytes(a[provider] ?? `${a.lock}.${provider}.tsr`);
+      } catch {
+        console.log(`SKIP  No ${provider} timestamp receipt (locks before 31 Dec 2026 have none)`);
+        continue;
+      }
+      try {
+        const v = verifyTsr(bytes, lockHash);
+        check(`${provider} receipt is valid: signed by ${v.signer}, chains to ${v.root}`, true, `stamped ${iso(v.time)}`);
+        const before = v.time + v.accuracy < roundAt;
+        check(`${provider} stamped the lock before its round was published`, before,
+          `${((roundAt - v.time) / 1000).toFixed(0)}s before`);
+        if (before) confirmed.push(v.time);
+      } catch (e) {
+        check(`${provider} receipt is valid`, false, e.message);
+      }
+    }
+
     const otsSrc = a.ots ?? `${a.lock}.ots`;
     try {
       const { digestMatches, stamps } = otsCalendarStamps(await loadBytes(otsSrc), lockHash);
       check('Timestamp receipt (.ots) is for this lock file', digestMatches);
-      const confirmed = [];
       for (const s of stamps) {
         const h = await calendarHolds(s);
         const label = `Calendar ${s.calendar.replace(/^https?:\/\//, '')} holds the stamp${s.time ? ` (its clock: ${iso(s.time)})` : ''}`;
@@ -232,13 +433,14 @@ async function main() {
         else check(label, h.ok && s.time !== null, h.why);
         if (h.ok && s.time !== null) confirmed.push(s.time);
       }
-      const earliest = confirmed.length ? Math.min(...confirmed) : null;
-      check('Lock was timestamped by an independent calendar before its round was published',
-        earliest !== null && earliest < roundAt,
-        earliest === null ? 'no calendar confirmed a stamp' : `calendar ${iso(earliest)}, round ${iso(roundAt)}`);
     } catch (e) {
-      check('Lock was timestamped by an independent calendar before its round was published', false, `${otsSrc}: ${e.message}`);
+      if (confirmed.length) console.log(`SKIP  OpenTimestamps receipt: ${e.message}`);
+      else check('Timestamp receipt (.ots) can be read', false, `${otsSrc}: ${e.message}`);
     }
+    const earliest = confirmed.length ? Math.min(...confirmed) : null;
+    check('Lock was timestamped by an independent authority before its round was published',
+      earliest !== null && earliest < roundAt,
+      earliest === null ? 'no authority or calendar confirmed a stamp' : `earliest ${iso(earliest)}, round ${iso(roundAt)}`);
   }
 
   // 6. Reproduce the winner from nothing but the above.
