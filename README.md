@@ -52,11 +52,13 @@ The verifier checks that:
 - the lock file's hash matches the one in the result,
 - the entry list's hash matches the one in the lock,
 - the revealed seed matches the hash committed before the draw,
-- the drand randomness, fetched from two separate drand relays, matches,
-- the lock was made **before** its drand round was published,
+- the drand randomness, fetched from two separate drand relays, matches (and, from a proof page, so do the report's round, randomness and signature),
+- the lock names the algorithm this verifier runs, and the true time of its drand round,
+- the lock existed **before** its drand round was published: the `.ots` receipt is walked from the lock file's own hash to each OpenTimestamps calendar's stamp, the calendar's own clock is read from it, and the calendar is asked whether it really made that stamp. The lock's `locked_at` is our note and is shown, but proves nothing by itself,
 - the HMAC, the winning index and the winning ticket all reproduce.
 
 ## Timing evidence
 
 - **GitHub's push log** (this repo's *Activity* tab) records when each lock was pushed, on GitHub's own clock. A push time earlier than the round's publish time shows the lock existed before the randomness did. Commit dates can be set by whoever makes the commit, so rely on the push log, not the commit date.
-- **OpenTimestamps.** Drop `lock-<n>.json` and its `.ots` on [opentimestamps.org](https://opentimestamps.org), or run `ots verify`. This proves the lock existed, unchanged, by a given Bitcoin block. A block lands later than a drand round, so this proves the lock was never rewritten afterwards, not that it came first.
+- **OpenTimestamps calendars.** Each calendar the lock was sent to writes its own clock into the stamp, seconds after the lock was made. `verify.mjs` reads that time and asks the calendar to confirm the stamp is real; a stamp typed by hand, or made later, fails. This is the check that the lock came first.
+- **OpenTimestamps in Bitcoin.** Drop `lock-<n>.json` and its `.ots` on [opentimestamps.org](https://opentimestamps.org), or run `ots verify`. This proves the lock existed, unchanged, by a given Bitcoin block. A block lands later than a drand round, so this proves the lock was never rewritten afterwards, not that it came first.
