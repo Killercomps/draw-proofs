@@ -41,7 +41,7 @@ python3 verify.py killercomps-draw-308-evidence.zip
 python3 verify.py killercomps-draw-308-evidence.zip --online   # also asks drand, the calendars and GitHub
 ```
 
-Python 3.8+, standard library only. Or upload the zip to ChatGPT or Claude and ask it to *"unzip this, run verify.py, and tell me in plain English whether this draw was fair"*. `pip install py_ecc` adds a check of drand's BLS signature.
+Python 3.8+, standard library only. Or upload the zip to ChatGPT or Claude and ask it to *"unzip this, run verify.py, and tell me in plain English whether this draw was fair"*. The bundle also carries `lib/`: py_ecc 8.0.0, unmodified, so verify.py checks drand's BLS signature with nothing to install. verify.py checks every file in `lib/` against py_ecc's own RECORD hashes before it uses any of them; an installed py_ecc is used first if there is one.
 
 **In a browser:** open `index.html` (or the GitHub Pages copy of it) and paste the competition's proof page link. It runs locally with Web Crypto.
 
