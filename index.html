@@ -115,9 +115,18 @@
     try {
       var info = await (await fetch(RELAYS[0] + "/" + lock.drand_chain_hash + "/info")).json();
       var roundAt = (info.genesis_time + (lock.drand_round - 1) * info.period) * 1000;
+      if (lock.drand_round_expected_at !== undefined) {
+        check("Lock states the true time of its round", Date.parse(lock.drand_round_expected_at) === roundAt,
+          "lock says " + lock.drand_round_expected_at + ", drand says " + new Date(roundAt).toISOString());
+      }
+      // locked_at is written inside the lock itself, so it cannot prove the
+      // order. The proof is the timestamp calendars' own clock in the .ots
+      // receipt, confirmed by the calendars; they do not answer web pages, so
+      // that check runs in verify.mjs (node), not here.
       var lockedAt = Date.parse(lock.locked_at);
-      check("Lock was made before its round was published", lockedAt < roundAt,
+      check("Lock's own locked_at is before its round (our note, not the proof)", lockedAt < roundAt,
         "locked " + new Date(lockedAt).toISOString() + ", round " + new Date(roundAt).toISOString());
+      line("skip", "Proof the lock existed before its round: run node verify.mjs, which asks the timestamp calendars themselves.");
     } catch (e) { line("skip", "round time unavailable"); }
 
     var h = await hmac(result.server_seed, randomness || result.drand_randomness);
