@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "competition_id": 999001,
+    "competition": "fixture-not-a-real-draw",
+    "commitment_hash": "244e802f237b1b19f1bd57d037a9bd8512be4df1a8532be65df6e408cb9317f0",
+    "entries_hash": "0f4daf5f70283605e3db170756f911809a00c2251b1cf0b574ee563856cb87a8",
+    "entry_count": 37,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6776580,
+    "drand_randomness": "6d2b09cd0bb3ea24c2f5afe37ed99987f168be4fbdc9a998767bd60dac02ae3f",
+    "server_seed": "fixture-seed-not-a-real-draw-0f4c2a9e",
+    "server_seed_hash": "22481241ac06790ed2ae00a74e45c19a51f3ab88f337203a13aec98691173393",
+    "final_hmac": "a3ca7ce86256e70c4e1b2496ccb27a85dab9f0ab3410f8ecc2c6dc0235edf8dc",
+    "winner_index": 22,
+    "winning_ticket": 23
+}
