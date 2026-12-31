@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 999001,
+    "competition": "fixture-not-a-real-draw",
+    "title": "Test fixture (not a real draw)",
+    "server_seed_hash": "22481241ac06790ed2ae00a74e45c19a51f3ab88f337203a13aec98691173393",
+    "entries_hash": "0f4daf5f70283605e3db170756f911809a00c2251b1cf0b574ee563856cb87a8",
+    "entry_count": 37,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6776580,
+    "drand_round_expected_at": "2026-12-31T14:47:00Z",
+    "locked_at": "2026-12-31T14:44:28Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/fixture-not-a-real-draw/lock-entries/0f4daf5f70283605e3db170756f911809a00c2251b1cf0b574ee563856cb87a8.json"
+}
