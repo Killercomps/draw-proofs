@@ -61,6 +61,133 @@
   function line(cls, text) { var li = document.createElement("li"); li.className = cls; li.textContent = text; out.appendChild(li); }
   function check(label, ok, detail) { if (!ok) failures++; line(ok ? "pass" : "fail", label + (detail ? "  (" + detail + ")" : "")); }
 
+  // ---- RFC 3161 receipts, checked from their own bytes with Web Crypto ----
+  // Root keys pinned by the SHA-256 of their SubjectPublicKeyInfo.
+  var TSA_ROOTS = {
+    "59df317bfa9f4f0ab7ca514d7772296aa2c765b87664d08b96e57399e364729c": "DigiCert Trusted Root G4",
+    "a4db8668c6796ebf476ddc5ace453a9260dbd4dbb09f51ecec9a839003824795": "Sectigo Public Time Stamping Root R46"
+  };
+  var TSA_PROVIDERS = ["digicert", "sectigo"];
+  var DER_HASH = { "2.16.840.1.101.3.4.2.1": "SHA-256", "2.16.840.1.101.3.4.2.2": "SHA-384", "2.16.840.1.101.3.4.2.3": "SHA-512" };
+  var RSA_SIG = { "1.2.840.113549.1.1.11": "SHA-256", "1.2.840.113549.1.1.12": "SHA-384", "1.2.840.113549.1.1.13": "SHA-512" };
+  var EKU_TS = "06082b06010505070308";
+
+  function dn(b, at, limit) {
+    at = at || 0; limit = limit === undefined ? b.length : limit;
+    if (at + 2 > limit) throw new Error("DER: truncated");
+    var tag = b[at], len = b[at + 1], cs = at + 2;
+    if (len & 0x80) {
+      var n = len & 0x7f; if (n === 0 || n > 4 || cs + n > limit) throw new Error("DER: bad length");
+      len = 0; for (var i = 0; i < n; i++) len = len * 256 + b[cs + i]; cs += n;
+    }
+    if (cs + len > limit) throw new Error("DER: content runs past its parent");
+    return { tag: tag, hs: at, cs: cs, end: cs + len };
+  }
+  function dk(b, n) { var o = [], at = n.cs; while (at < n.end) { var c = dn(b, at, n.end); o.push(c); at = c.end; } return o; }
+  function dx(b, n, tag) { if (n.tag !== tag) throw new Error("DER: unexpected tag"); return dk(b, n); }
+  function draw(b, n) { return b.subarray(n.hs, n.end); }
+  function dc(b, n) { return b.subarray(n.cs, n.end); }
+  function hx(u) { return hex(u); }
+  function eq(a, c) { if (a.length !== c.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== c[i]) return false; return true; }
+  function doid(b, n) {
+    if (n.tag !== 6) throw new Error("DER: expected an OID");
+    var c = dc(b, n), parts = [Math.min(Math.floor(c[0] / 40), 2), c[0] >= 80 ? c[0] - 80 : c[0] % 40], v = 0;
+    for (var i = 1; i < c.length; i++) { v = v * 128 + (c[i] & 0x7f); if (!(c[i] & 0x80)) { parts.push(v); v = 0; } }
+    return parts.join(".");
+  }
+  function dtime(b, n) {
+    var s = new TextDecoder().decode(dc(b, n)), m;
+    if (n.tag === 0x17 && (m = s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})Z$/))) { var y = +m[1]; return Date.UTC(y < 50 ? 2000 + y : 1900 + y, m[2] - 1, m[3], m[4], m[5], m[6]); }
+    if (n.tag === 0x18 && (m = s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\.\d+)?Z$/))) return Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) + (m[7] ? Number("0" + m[7]) * 1000 : 0);
+    throw new Error("DER: unreadable time");
+  }
+  function uint(u) { var v = 0; for (var i = 0; i < u.length; i++) v = v * 256 + u[i]; return v; }
+  async function rsaOk(data, sig, spki, hash) {
+    if (!hash) return false;
+    try {
+      var k = await crypto.subtle.importKey("spki", spki, { name: "RSASSA-PKCS1-v1_5", hash: hash }, false, ["verify"]);
+      return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, sig, data);
+    } catch (e) { return false; }
+  }
+  function cert(c) {
+    var ce = dx(c, dn(c), 0x30), tbs = dx(c, ce[0], 0x30), i = tbs[0].tag === 0xa0 ? 1 : 0, val = dk(c, tbs[i + 3]);
+    var o = { raw: c, tbs: draw(c, ce[0]), serial: hx(dc(c, tbs[i])).replace(/^(00)+/, ""), issuer: draw(c, tbs[i + 2]),
+      subject: draw(c, tbs[i + 4]), spki: draw(c, tbs[i + 5]), nb: dtime(c, val[0]), na: dtime(c, val[1]),
+      sigHash: RSA_SIG[doid(c, dk(c, ce[1])[0])], sig: dc(c, ce[2]).subarray(1), ts: false, ski: null, cn: "?" };
+    dk(c, tbs[i + 4]).forEach(function (rdn) { dk(c, rdn).forEach(function (atv) { var p = dk(c, atv); if (doid(c, p[0]) === "2.5.4.3") o.cn = new TextDecoder().decode(dc(c, p[1])); }); });
+    tbs.slice(i + 6).forEach(function (n) {
+      if (n.tag !== 0xa3) return;
+      dk(c, dk(c, n)[0]).forEach(function (ext) {
+        var p = dk(c, ext), value = dc(c, p[p.length - 1]), id = doid(c, p[0]);
+        if (id === "2.5.29.37") o.ts = hx(value).indexOf(EKU_TS) !== -1;
+        else if (id === "2.5.29.14") o.ski = hx(dc(value, dn(value)));
+      });
+    });
+    return o;
+  }
+  async function verifyTsr(b, digestHex) {
+    var resp = dx(b, dn(b), 0x30), status = dx(b, resp[0], 0x30);
+    if ([0, 1].indexOf(uint(dc(b, status[0]))) === -1) throw new Error("the authority did not grant the timestamp");
+    var ci = dx(b, resp[1], 0x30);
+    if (doid(b, ci[0]) !== "1.2.840.113549.1.7.2") throw new Error("token is not SignedData");
+    var sd = dx(b, dk(b, ci[1])[0], 0x30), enc = dx(b, sd[2], 0x30);
+    if (doid(b, enc[0]) !== "1.2.840.113549.1.9.16.1.4") throw new Error("token does not carry a TSTInfo");
+    var tstBytes = dc(b, dk(b, enc[1])[0]), certs = [], sis = null;
+    sd.slice(3).forEach(function (n) {
+      if (n.tag === 0xa0) certs = dk(b, n).filter(function (c) { return c.tag === 0x30; }).map(function (c) { return cert(draw(b, c)); });
+      else if (n.tag === 0x31) sis = dk(b, n);
+    });
+    if (!sis || !sis.length) throw new Error("token has no signer");
+    var t = tstBytes, tst = dx(t, dn(t), 0x30), imp = dx(t, tst[2], 0x30);
+    if (doid(t, dk(t, imp[0])[0]) !== "2.16.840.1.101.3.4.2.1") throw new Error("the receipt does not use SHA-256");
+    if (hx(dc(t, imp[1])) !== digestHex) throw new Error("the receipt is for a different file");
+    var time = dtime(t, tst[4]), accuracy = 1000;
+    tst.slice(5).forEach(function (n) {
+      if (n.tag !== 0x30) return;
+      var acc = 0;
+      dk(t, n).forEach(function (x) { var v = uint(dc(t, x)); acc += x.tag === 2 ? v * 1000 : x.tag === 0x80 ? v : x.tag === 0x81 ? v / 1000 : 0; });
+      if (acc > 0) accuracy = acc;
+    });
+    var si = dx(b, sis[0], 0x30), digestAlg = DER_HASH[doid(b, dk(b, si[2])[0])];
+    if (si[3].tag !== 0xa0) throw new Error("signer has no signed attributes");
+    var sa = new Uint8Array(draw(b, si[3])); sa[0] = 0x31;
+    var sigAlg = doid(b, dk(b, si[4])[0]);
+    var hashFn = sigAlg === "1.2.840.113549.1.1.1" ? digestAlg : RSA_SIG[sigAlg];
+    if (!digestAlg || !hashFn) throw new Error("unsupported signature algorithm " + sigAlg);
+    var md = null, ct = null;
+    dk(b, si[3]).forEach(function (attr) {
+      var p = dk(b, attr), val = dk(b, p[1])[0], id = doid(b, p[0]);
+      if (id === "1.2.840.113549.1.9.4") md = hx(dc(b, val));
+      else if (id === "1.2.840.113549.1.9.3") ct = doid(b, val);
+    });
+    if (ct !== "1.2.840.113549.1.9.16.1.4" || md !== hex(await crypto.subtle.digest(digestAlg, tstBytes))) throw new Error("the signed attributes do not match the timestamp");
+    var signer = null, sid = si[1];
+    if (sid.tag === 0x30) {
+      var sp = dk(b, sid), iss = draw(b, sp[0]), ser = hx(dc(b, sp[1])).replace(/^(00)+/, "");
+      signer = certs.find(function (c) { return eq(c.issuer, iss) && c.serial === ser; }) || null;
+    } else if (sid.tag === 0x80) {
+      var ski = hx(dc(b, sid));
+      signer = certs.find(function (c) { return c.ski === ski; }) || null;
+    }
+    if (!signer) throw new Error("the signing certificate is not in the receipt");
+    if (!(await rsaOk(sa, dc(b, si[5]), signer.spki, hashFn))) throw new Error("the authority's signature does not match");
+    if (!signer.ts) throw new Error("the signing certificate is not for timestamping");
+    var cur = signer;
+    for (var d = 0; d < 6; d++) {
+      if (time < cur.nb || time > cur.na) throw new Error("certificate '" + cur.cn + "' was not valid at the stamped time");
+      var root = TSA_ROOTS[hex(await crypto.subtle.digest("SHA-256", cur.spki))];
+      if (root) return { time: time, accuracy: accuracy, signer: signer.cn, root: root };
+      var next = null;
+      for (var k = 0; k < certs.length; k++) {
+        var c = certs[k];
+        if (eq(c.subject, cur.issuer) && !eq(c.raw, cur.raw) && await rsaOk(cur.tbs, cur.sig, c.spki, cur.sigHash)) { next = c; break; }
+      }
+      if (!next) break;
+      cur = next;
+    }
+    throw new Error("the certificate chain does not reach a trusted root");
+  }
+
   // Text of a picked file, else of a URL. Text, not JSON: hashes are over exact bytes.
   function load(fileInput, url) {
     var f = fileInput && fileInput.files && fileInput.files[0];
@@ -120,13 +247,32 @@
           "lock says " + lock.drand_round_expected_at + ", drand says " + new Date(roundAt).toISOString());
       }
       // locked_at is written inside the lock itself, so it cannot prove the
-      // order. The proof is the timestamp calendars' own clock in the .ots
-      // receipt, confirmed by the calendars; they do not answer web pages, so
-      // that check runs in verify.mjs (node), not here.
+      // order. The proof is an independent timestamp: the RFC 3161 receipts
+      // (checked here, from their own bytes), or the OpenTimestamps calendars
+      // (which do not answer web pages: verify.mjs / verify.py --online).
       var lockedAt = Date.parse(lock.locked_at);
       check("Lock's own locked_at is before its round (our note, not the proof)", lockedAt < roundAt,
         "locked " + new Date(lockedAt).toISOString() + ", round " + new Date(roundAt).toISOString());
-      line("skip", "Proof the lock existed before its round: run node verify.mjs, which asks the timestamp calendars themselves.");
+      var confirmed = 0;
+      if (/^https?:/.test(lockUrl)) {
+        for (var p = 0; p < TSA_PROVIDERS.length; p++) {
+          var prov = TSA_PROVIDERS[p], bytes = null;
+          try {
+            var tr = await fetch(lockUrl + "." + prov + ".tsr", { mode: "cors" });
+            if (tr.ok) bytes = new Uint8Array(await tr.arrayBuffer());
+          } catch (e) { /* none */ }
+          if (!bytes) { line("skip", "No " + prov + " timestamp receipt (locks before 31 Dec 2026 have none)"); continue; }
+          try {
+            var v = await verifyTsr(bytes, lockHash);
+            check(prov + " receipt is valid: signed by " + v.signer + ", chains to " + v.root, true, "stamped " + new Date(v.time).toISOString());
+            var before = v.time + v.accuracy < roundAt;
+            check(prov + " stamped the lock before its round was published", before, Math.round((roundAt - v.time) / 1000) + "s before");
+            if (before) confirmed++;
+          } catch (e) { check(prov + " receipt is valid", false, e.message); }
+        }
+      }
+      if (confirmed) check("Lock was timestamped by an independent authority before its round was published", true);
+      else line("skip", "Proof the lock existed before its round: this lock has no RFC 3161 receipt, so run node verify.mjs or python3 verify.py --online, which ask the timestamp calendars themselves.");
     } catch (e) { line("skip", "round time unavailable"); }
 
     var h = await hmac(result.server_seed, randomness || result.drand_randomness);
