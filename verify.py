@@ -640,21 +640,72 @@ def main():
 
     return summary(lock_hash)
 
+def bundled_lib_intact(lib):
+    """Every py_ecc file in lib/ must match the SHA-256 in its published RECORD, and nothing extra."""
+    import base64
+    record = os.path.join(lib, "py_ecc-8.0.0.dist-info", "RECORD")
+    if not os.path.isfile(record):
+        return False, "no RECORD for the bundled py_ecc"
+    listed = {}
+    with open(record, encoding="utf-8") as f:
+        for row in f:
+            parts = row.strip().split(",")
+            if len(parts) >= 2 and parts[0].startswith("py_ecc/") and parts[1].startswith("sha256="):
+                listed[parts[0]] = parts[1][7:]
+    for path, want in listed.items():
+        full = os.path.join(lib, *path.split("/"))
+        if not os.path.isfile(full):
+            return False, f"bundled py_ecc is missing {path}"
+        with open(full, "rb") as f:
+            got = base64.urlsafe_b64encode(hashlib.sha256(f.read()).digest()).rstrip(b"=").decode()
+        if got != want:
+            return False, f"bundled py_ecc file {path} does not match its RECORD"
+    for root, _dirs, names in os.walk(os.path.join(lib, "py_ecc")):
+        for name in names:
+            if name.endswith(".py"):
+                rel = os.path.relpath(os.path.join(root, name), lib).replace(os.sep, "/")
+                if rel not in listed:
+                    return False, f"bundled py_ecc has an extra file {rel}"
+    return True, f"{len(listed)} files match py_ecc 8.0.0's RECORD"
+
+
+def load_bls():
+    """py_ecc's G2Basic: installed if present, else the copy bundled in lib/ (checked first)."""
+    try:
+        from py_ecc.bls import G2Basic  # type: ignore
+        return G2Basic, "installed py_ecc"
+    except Exception:  # noqa: BLE001
+        pass
+    lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
+    if not os.path.isdir(lib):
+        return None, "needs: pip install py_ecc"
+    ok, why = bundled_lib_intact(lib)
+    if not ok:
+        return None, why
+    for name in [m for m in sys.modules if m == "py_ecc" or m.startswith("py_ecc.")]:
+        del sys.modules[name]
+    sys.path.append(lib)  # last: anything installed wins
+    try:
+        from py_ecc.bls import G2Basic  # type: ignore
+        return G2Basic, f"bundled py_ecc 8.0.0, {why}"
+    except Exception as e:  # noqa: BLE001
+        return None, f"bundled py_ecc did not load: {e}"
+
+
 def bls_check(beacon, lock):
     chain = DRAND_CHAINS.get(lock.get("drand_chain_hash"))
     prev = beacon.get("previous_signature")
-    try:
-        from py_ecc.bls import G2Basic  # type: ignore
-    except Exception:  # noqa: BLE001
-        report(UNABLE, "drand's BLS signature (needs: pip install py_ecc)",
-               "Without it, the randomness is still checked against drand's own servers with --online.")
+    G2Basic, source = load_bls()
+    if G2Basic is None:
+        report(UNABLE, "drand's BLS signature", source + ". The randomness is still checked against drand's own servers with --online.")
         return
     if not chain or not prev:
         report(UNABLE, "drand's BLS signature", "no chain key or previous signature")
         return
     msg = hashlib.sha256(bytes.fromhex(prev) + int(beacon["round"]).to_bytes(8, "big")).digest()
     ok = G2Basic.Verify(bytes.fromhex(chain["public_key"]), msg, bytes.fromhex(beacon["signature"]))
-    check(ok, "drand's BLS signature is valid for drand's public key (League of Entropy)")
+    check(ok, "drand's BLS signature is valid for drand's public key (League of Entropy)",
+          f"checked with {source}; proves the random number is genuinely drand's, without asking anyone")
 
 def online_drand(lock, randomness):
     agree = 0
