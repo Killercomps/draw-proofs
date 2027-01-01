@@ -1,0 +1,18 @@
+{
+    "v": 1,
+    "competition_id": 452,
+    "competition": "new-year-new-20",
+    "commitment_hash": "c860bb28441e15742be303f4c7bb6bd94e5a36908e288785dda57963d9e4b546",
+    "entries_hash": "5d77f3f92ab5190ac7dab178dc82bea839e10a30bfccd47b53b60b5422119961",
+    "entry_count": 164,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6780110,
+    "drand_randomness": "1120311d02ca6f7346bf93785806ebb3be3a0b41b1df50b53d943a0c8f76f7d3",
+    "server_seed": "68e6802d33fc708cc0d0eaa9996e29e98ccc9887735aeac96a1019e5b1b36bd1",
+    "server_seed_hash": "afac0678895ad9cc92d914a9df40068611966103ae9588b05a22e3e346380e24",
+    "final_hmac": "9be32ceb60d97f0efb50d0dc8160ed17013a6fadbc68d5e9c87fba897ee20c8c",
+    "winner_index": 116,
+    "winning_ticket": 2,
+    "drawn_at": "2027-01-01T20:12:02Z",
+    "proof_page": "https://killercomps.com/verify/draw/new-year-new-20"
+}
