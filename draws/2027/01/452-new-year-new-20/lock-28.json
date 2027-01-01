@@ -1,0 +1,16 @@
+{
+    "v": 1,
+    "site": "killercomps.com",
+    "competition_id": 452,
+    "competition": "new-year-new-20",
+    "title": "🎆 NEW YEAR, NEW £20! 🎆",
+    "server_seed_hash": "afac0678895ad9cc92d914a9df40068611966103ae9588b05a22e3e346380e24",
+    "entries_hash": "5d77f3f92ab5190ac7dab178dc82bea839e10a30bfccd47b53b60b5422119961",
+    "entry_count": 164,
+    "drand_chain_hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "drand_round": 6780110,
+    "drand_round_expected_at": "2027-01-01T20:12:00Z",
+    "locked_at": "2027-01-01T20:10:02Z",
+    "algorithm": "final_hmac = HMAC-SHA256(key = server_seed, message = drand_randomness); winner_index = int(first 15 hex of final_hmac, 16) mod entry_count; winner = entries[winner_index] (0-based, entries in the locked order)",
+    "entries_url": "https://killercomps.com/verify/draw/new-year-new-20/lock-entries/5d77f3f92ab5190ac7dab178dc82bea839e10a30bfccd47b53b60b5422119961.json"
+}
